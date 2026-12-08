@@ -1,5 +1,6 @@
 import { DebugOverlay } from "./components/debug-overlay";
 import { ErrorPanel } from "./components/error-panel";
+import { Footer } from "./components/footer";
 import { Header } from "./components/header";
 import { MicMeter } from "./components/mic-meter";
 import { StartButton } from "./components/start-button";
@@ -52,6 +53,8 @@ export default function App() {
           {announcement(tuner)}
         </p>
       </main>
+
+      <Footer />
 
       {debug && <DebugOverlay debug={debug} sampleRate={sampleRate} />}
     </div>

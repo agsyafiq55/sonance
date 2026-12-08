@@ -93,7 +93,7 @@ export const StringTabs = memo(function StringTabs({
             className={heard ? "strings__tab is-heard" : "strings__tab"}
             onClick={() => setMode(o.mode)}
           >
-            <span aria-hidden="true">
+            <span className="bracketed" aria-hidden="true">
               {o.label}
               {o.octave && <span className="strings__octave">{o.octave}</span>}
             </span>

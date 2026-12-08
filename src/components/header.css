@@ -1,23 +1,8 @@
 .topbar {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2ch;
   padding-top: calc(var(--space-3) + var(--safe-top));
   padding-bottom: var(--space-1);
 }
 
 .topbar__name {
   font-size: 1.75rem;
-}
-
-.topbar__tag {
-  margin-left: 0.5ch;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-
-.topbar__src {
-  color: var(--muted);
 }

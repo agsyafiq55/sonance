@@ -1,0 +1,10 @@
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-1);
+  padding-bottom: calc(var(--space-3) + var(--safe-bottom));
+}
+
+.footer a {
+  color: var(--muted);
+}

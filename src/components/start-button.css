@@ -17,16 +17,30 @@
   touch-action: manipulation;
 }
 
+.start__label {
+  padding-inline: 1.5ch;
+}
+
 /* Inverted on hover (pointer) and press (touch), like the yung-bepis controls. */
 @media (hover: hover) {
   .start:hover:not(:disabled) {
     background: var(--fg);
     color: var(--bg);
   }
+
+  .start:hover:not(:disabled) .bracketed::before,
+  .start:hover:not(:disabled) .bracketed::after {
+    color: var(--bg);
+  }
 }
 
 .start:active:not(:disabled) {
   background: var(--fg);
+  color: var(--bg);
+}
+
+.start:active:not(:disabled) .bracketed::before,
+.start:active:not(:disabled) .bracketed::after {
   color: var(--bg);
 }
 
