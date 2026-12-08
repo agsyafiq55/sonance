@@ -1,0 +1,56 @@
+.start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3.5rem; /* 56px */
+  margin-top: auto; /* sits at the bottom of the main column */
+  padding: 0 2ch;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.start__label {
+  padding-inline: 1.5ch;
+}
+
+/* Inverted on hover (pointer) and press (touch), like the yung-bepis controls. */
+@media (hover: hover) {
+  .start:hover:not(:disabled) {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .start:hover:not(:disabled) .bracketed::before,
+  .start:hover:not(:disabled) .bracketed::after {
+    color: var(--bg);
+  }
+}
+
+.start:active:not(:disabled) {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.start:active:not(:disabled) .bracketed::before,
+.start:active:not(:disabled) .bracketed::after {
+  color: var(--bg);
+}
+
+.start.is-stop {
+  font-weight: 400;
+}
+
+.start:disabled {
+  border-style: dashed;
+  border-color: var(--muted);
+  color: var(--muted);
+  cursor: progress;
+}
