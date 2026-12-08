@@ -4,9 +4,26 @@ An open-source, mobile-first **guitar tuner** for the browser. Open it on your p
 start, pluck a string: Sonance listens through the phone's microphone and shows the note, how
 many cents off it is and which way to turn the peg. Standard tuning, A4 = 440 Hz.
 
-<img src="./assets/screenshot.png" alt="Sonance on a phone: low E in tune, the panel inverted, ±0.0 cents, 82.41 → 82.41 hz" width="320">
+**Live:** [sonance-tau.vercel.app](https://sonance-tau.vercel.app)
 
-<sub>A real reading: a synthetic low E played into Chromium's fake microphone by the e2e tests.</sub>
+<table>
+  <tr>
+    <td><img src="./assets/screenshots/idle-light.png" alt="Sonance at rest: waiting for you to press start" width="180"></td>
+    <td><img src="./assets/screenshots/flat-light.png" alt="Low E 20 cents flat: needle left of centre, hint says flat, tune up" width="180"></td>
+    <td><img src="./assets/screenshots/in-tune-light.png" alt="A string in tune: the panel inverts, ±0.0 cents, 110.00 → 110.00 hz" width="180"></td>
+    <td><img src="./assets/screenshots/sharp-dark.png" alt="Dark mode, A string 20 cents sharp: needle right of centre, hint says tune down" width="180"></td>
+    <td><img src="./assets/screenshots/in-tune-dark.png" alt="Dark mode, G string in tune: the panel inverts to light" width="180"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>ready</sub></td>
+    <td align="center"><sub>low e, 20¢ flat</sub></td>
+    <td align="center"><sub>a, in tune</sub></td>
+    <td align="center"><sub>a, 20¢ sharp (dark)</sub></td>
+    <td align="center"><sub>g, in tune (dark)</sub></td>
+  </tr>
+</table>
+
+<sub>Real readings from the live site: synthetic guitar plucks played into Chromium's fake microphone, at a 390 × 844 phone viewport.</sub>
 
 ## Features
 
