@@ -2,11 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sonance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ebece8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+
+    <title>sonance — guitar tuner</title>
+    <meta
+      name="description"
+      content="a guitar tuner in your browser. open it on your phone, hold it near the guitar and tune to standard e a d g b e. nothing to install."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="sonance" />
+    <meta property="og:title" content="sonance — guitar tuner" />
+    <meta
+      property="og:description"
+      content="a guitar tuner in your browser. open it on your phone, hold it near the guitar and tune."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="sonance — guitar tuner" />
+    <meta
+      name="twitter:description"
+      content="a guitar tuner in your browser. open it on your phone, hold it near the guitar and tune."
+    />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>sonance needs javascript to listen to your guitar.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
