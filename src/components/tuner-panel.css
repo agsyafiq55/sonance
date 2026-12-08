@@ -1,0 +1,110 @@
+.tuner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+/* ---- Note + cents ---- */
+.tuner__main {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline; /* the cents sit on the note's baseline */
+  gap: 2ch;
+}
+
+/* The loud thing: the note in the terminal face, as big as the phone allows.
+   VT323 metrics (em): ascent 0.8, ascenders reach 0.56 above the baseline, descenders 0.16
+   below. With line-height 1 the line box is 0.24em taller than the tallest letter and
+   0.04em deeper than the lowest, so the margins trim it to the ink of every string name. */
+.tuner__note {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-terminal);
+  line-height: 1;
+}
+
+.tuner__letter {
+  font-size: clamp(9rem, 57vw, 14rem);
+  margin-block: -0.24em -0.04em;
+  margin-left: -0.036em; /* the glyph's side bearing: ink lines up with the text above */
+}
+
+.tuner__octave {
+  font-size: clamp(2.5rem, 14vw, 3.5rem);
+  color: var(--muted);
+}
+
+.tuner__cents {
+  font-family: var(--font-terminal);
+  font-size: clamp(3rem, 16vw, 4.5rem);
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.tuner__unit {
+  font-size: 0.6em;
+  margin-left: 0.05em;
+  color: var(--muted);
+}
+
+.tuner__main {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px dashed var(--muted);
+}
+
+.tuner__meta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  justify-items: end;
+  white-space: nowrap;
+}
+
+.tuner__numbers {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: right;
+}
+
+.tuner__hz {
+  white-space: nowrap;
+}
+
+/* ---- Direction hint: one line, always the same height ---- */
+.tuner__hint {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem; /* two lines of the idle prose: no shift when tuning starts */
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.hint {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.hint--start {
+  justify-content: flex-start;
+}
+
+.hint--end {
+  justify-content: flex-end;
+}
+
+.hint--centre {
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.hint--prose {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.35;
+}

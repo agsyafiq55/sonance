@@ -1,0 +1,38 @@
+.debug {
+  position: fixed;
+  top: calc(var(--safe-top) + 1.375rem + var(--space-2));
+  right: calc(var(--safe-right) + var(--space-2));
+  z-index: 10;
+  min-width: 18ch;
+  padding: 0 1ch var(--space-1);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.debug__title {
+  margin: 0 -1ch var(--space-1);
+  padding-inline: 1ch;
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.debug dl > div {
+  display: grid;
+  grid-template-columns: 8ch auto;
+  gap: 1ch;
+}
+
+.debug dt {
+  color: var(--muted);
+}
+
+.debug dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}

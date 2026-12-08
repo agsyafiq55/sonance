@@ -1,0 +1,30 @@
+/* Self-hosted fonts: latin subset, woff2 only, bundled from @fontsource, so the static
+   build makes no third-party requests. The same three faces as yung-bepis:
+     VT323        terminal face: the note name, panel titles
+     Martian Mono interface chrome: readouts, tabs, prompt, status bar
+     Vollkorn     the odd line of prose: instructions and error tips */
+
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/vt323/files/vt323-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Vollkorn";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/vollkorn/files/vollkorn-latin-400-normal.woff2") format("woff2");
+}

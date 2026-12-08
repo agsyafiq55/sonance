@@ -1,0 +1,77 @@
+.strings {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* `string ............ mic [▮▮▮▯▯] on`: the group's label, and the input level beside it. */
+.strings__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3ch;
+}
+
+.strings__head > .meter {
+  flex: 1;
+  max-width: 22ch;
+}
+
+/* One row, edge to edge, labels centred: the yung-bepis phone tab bar. */
+.strings__tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.strings__tab {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 2.75rem; /* 44px touch target */
+  padding: 0 0.25ch;
+  border: 1px solid transparent;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.strings__tab:first-child {
+  flex-grow: 1.6; /* "auto" is the longest label */
+}
+
+.strings__octave {
+  font-size: 0.75em;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .strings__tab:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Selected tab: inverted, like a TUI tab bar. */
+.strings__tab[aria-checked="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.strings__tab[aria-checked="true"] .bracketed::before,
+.strings__tab[aria-checked="true"] .bracketed::after,
+.strings__tab[aria-checked="true"] .strings__octave {
+  color: var(--bg);
+}
+
+/* Auto mode: the string being heard gets a 1px outline. */
+.strings__tab.is-heard {
+  border-color: var(--line);
+}
+
+.strings__tab:active {
+  background: var(--fg);
+  color: var(--bg);
+}
