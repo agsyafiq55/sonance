@@ -1,5 +1,14 @@
 # Sonance
 
+[![CI](https://github.com/agsyafiq55/sonance/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/agsyafiq55/sonance/actions/workflows/ci.yml)
+[![Deployed on Vercel](https://img.shields.io/badge/deployed%20on-vercel-000000?logo=vercel&logoColor=white)](https://sonance-tau.vercel.app)
+[![License: GPL-3.0](https://img.shields.io/github/license/agsyafiq55/sonance)](./LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/agsyafiq55/sonance)](https://github.com/agsyafiq55/sonance/commits/main)
+<br>
+[![React 19](https://img.shields.io/badge/react-19-61dafb?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript 5.9](https://img.shields.io/badge/typescript-5.9-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite 7](https://img.shields.io/badge/vite-7-646cff?logo=vite&logoColor=white)](https://vite.dev)
+
 An open-source, mobile-first **guitar tuner** for the browser. Open it on your phone, tap
 start, pluck a string: Sonance listens through the phone's microphone and shows the note, how
 many cents off it is and which way to turn the peg. Standard tuning, A4 = 440 Hz.
