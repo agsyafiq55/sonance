@@ -32,7 +32,6 @@ many cents off it is and which way to turn the peg. Standard tuning, A4 = 440 Hz
   </tr>
 </table>
 
-<sub>Real readings from the live site: synthetic guitar plucks played into Chromium's fake microphone, at a 390 × 844 phone viewport.</sub>
 
 ## Features
 
