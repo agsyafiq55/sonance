@@ -28,3 +28,8 @@ tests/fixtures/*.wav
 
 # Claude Code agent worktrees
 .claude/worktrees/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/

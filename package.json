@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "fixtures": "node --experimental-strip-types scripts/gen-fixtures.ts"
+    "fixtures": "node --experimental-strip-types scripts/gen-fixtures.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/martian-mono": "^5.3.1",
@@ -20,7 +21,9 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",

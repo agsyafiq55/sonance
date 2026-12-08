@@ -43,7 +43,7 @@ export function TunerPanel({ status, reading, mode }: TunerPanelProps) {
         </p>
         {/* Baseline-aligned with the note; the hz line hangs in the note's descender room. */}
         <div className="tuner__numbers">
-          <p className={reading ? "tuner__cents" : "tuner__cents muted"}>
+          <p className={reading ? "tuner__cents" : "tuner__cents muted"} data-testid="cents">
             {reading ? formatCents(reading.cents) : "--.-"}
             <span className="tuner__unit">¢</span>
           </p>
