@@ -1,13 +1,26 @@
 # Sonance
 
-An open-source, web-based **guitar tuner** that uses the [YIN algorithm](http://audition.ens.fr/adc/pdf/2002_JASA_YIN.pdf) and your device's microphone to detect pitch in real time.
+An open-source, mobile-first **guitar tuner** for the browser. Open it on your phone, tap
+start, pluck a string: Sonance listens through the phone's microphone and shows the note, how
+many cents off it is and which way to turn the peg. Standard tuning, A4 = 440 Hz.
 
-![Sonance tuner screenshot](./assets/screenshot.png)
+<img src="./assets/screenshot.png" alt="Sonance on a phone: low E in tune, the panel inverted, ±0.0 cents, 82.41 → 82.41 hz" width="320">
 
-## Standard Tuning
+<sub>A real reading: a synthetic low E played into Chromium's fake microphone by the e2e tests.</sub>
 
-Currently Sonance only supports standard tuning. More tunings will be added in the future!
+## Features
 
+- **Auto string detection** across the six strings, with octave-error handling for phone mics
+  that barely hear the low E fundamental.
+- **Manual string lock**: tap `[e2]` … `[e4]` to tune toward one string only.
+- **In tune at a glance**: within ±5 cents the whole panel inverts and says "in tune".
+- **Cents readout and gauge** (±50¢) with flat/sharp hints: `« ♭ flat · tune up`,
+  `tune down · sharp ♯ »`.
+- **Mic meter** that shows the phone actually hears the guitar.
+- **Clear errors** for a blocked microphone, a missing or busy device, or a non-https page,
+  with the steps to fix them on iPhone and Android.
+- **Static and private**: a few hundred kilobytes of HTML, CSS and JS. Audio is analysed on the
+  device and never leaves it.
 
 | String | Note | Frequency |
 | ------ | ---- | --------- |
@@ -18,102 +31,102 @@ Currently Sonance only supports standard tuning. More tunings will be added in t
 | 2nd    | B3   | 246.94 Hz |
 | 1st    | E4   | 329.63 Hz |
 
+## Tips for phones
 
-## Tech Stack
+- Hold the phone close to the guitar, near the sound hole or the 12th fret, mic towards the
+  strings.
+- Tune in a quiet room, and pluck one string at a time, then let it ring.
+- If the low E jumps around or reads as another string, lock it with `[e2]`.
+- iPhone: if nothing happens after allowing the microphone, tap the screen once.
 
-- **React 19** + **TypeScript**
-- **Vite** (build tool)
-- **Tailwind CSS v4** (styling)
-- **pitchfinder** (YIN algorithm for pitch detection)
-- **Web Audio API** (microphone input + audio analysis)
+How the detection works, with all the numbers: [HOW_IT_WORKS.md](./HOW_IT_WORKS.md).
 
-## Prerequisites
+## Development
 
-- Node.js 22+
-- Docker (optional, for containerized hosting)
-
-## Getting Started
+Requires Node.js 22.12+ (see `.nvmrc`).
 
 ```bash
 npm install
-npm run dev
+npm run dev              # http://localhost:5173
+npm run dev -- --host    # also on your local network
 ```
 
-Open [http://localhost:5173](http://localhost:5173) and click **Start Tuning**.
+Browsers only give the microphone to secure pages: `localhost` counts, but
+`http://192.168.x.x:5173` on a phone does not. To try a change on a real phone, push a branch
+and open its Vercel preview URL (https).
 
-### Available Scripts
+Add `?demo` to the URL for a fake tuner that needs no microphone (handy for UI work and
+screenshots), or `?debug` for an overlay with the engine's raw numbers (detector Hz, clarity,
+RMS, noise floor, AudioContext state, sample rate).
 
+| Command | Description |
+| ------- | ----------- |
+| `npm run dev` | Dev server with HMR |
+| `npm run build` | Type-check and build for production (`dist/`) |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm test` | Unit and pipeline tests (Vitest) |
+| `npm run fixtures` | Render the e2e audio fixtures to `tests/fixtures/*.wav` |
+| `npm run test:e2e` | End-to-end tests (Playwright, Chromium) |
 
-| Command           | Description                         |
-| ----------------- | ----------------------------------- |
-| `npm run dev`     | Start dev server with HMR           |
-| `npm run build`   | Type-check and build for production |
-| `npm run preview` | Preview the production build        |
-| `npm run lint`    | Run ESLint                          |
-
-
-## Docker
-
-Build and serve the production app via nginx:
+## Testing
 
 ```bash
-docker compose up
+npm test                              # Vitest: pitch, tracker, full pipeline on synthetic plucks
+npx playwright install chromium       # once
+npm run fixtures                      # once; also done automatically when missing
+npm run test:e2e
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+The **unit tests** run the real analysis code (`src/lib/`) on synthesised plucks at 44.1 and
+48 kHz: in-tune and detuned strings, weak fundamentals, noise, silence and the hold.
 
-To rebuild after code changes:
+The **e2e tests** build the app, serve it with `vite preview` and drive it in Chromium at phone
+sizes (Pixel 7, and an iPhone 14 viewport). Chromium plays a WAV fixture as a fake microphone,
+so the whole pipeline runs: getUserMedia, Web Audio, pitch detection and the UI. They check each
+string reads in tune, a low E at −20¢ reads flat, an A at +20¢ reads sharp, a weak-fundamental
+low E in auto and locked mode, stop releasing the microphone, the error panels, `?demo`, no
+sideways scrolling at 360 px, and WCAG 2 AA (axe) in light and dark. Screenshots land in
+`test-results/screenshots/`. Only Chromium can feed a file to the microphone, so Safari and
+Firefox are tested by hand.
 
-```bash
-docker compose up --build
-```
+## Deployment
 
-## Project Structure
+Sonance is a static site on [Vercel](https://vercel.com), through the GitHub integration:
+pushes to `main` deploy to production, and every pull request gets a preview URL.
+`vercel.json` sets the build (`npm run build` → `dist/`), long-lived caching for the hashed
+files in `/assets/`, and a `Permissions-Policy: microphone=(self)` header.
+
+CI (GitHub Actions) runs lint, type check, unit tests, build and the e2e suite on every pull
+request.
+
+## Project structure
 
 ```
 src/
-  main.tsx                  Entry point
-  App.tsx                   Root component (start/stop + tuner display)
-  index.css                 Tailwind CSS import
-  lib/
-    pitch.ts                YIN detector, frequency-to-note mapping, cents calculation
+  main.tsx                 Entry point
+  App.tsx                  Layout, ?demo switch, screen-reader announcements
+  components/              Header, tuner panel, cents gauge, string tabs, mic meter,
+                           start button, error panel, status bar, debug overlay
   hooks/
-    use-tuner.ts            Microphone access, AudioContext, real-time detection loop
-  components/
-    tuner-display.tsx       Note display, needle gauge, cents bar, tuning status
+    use-tuner.ts           Microphone, AudioContext, filters, analysis loop, errors
+    use-demo-tuner.ts      Fake tuner for ?demo
+  lib/
+    pitch.ts               Level, adaptive noise gate, McLeod pitch detection (pitchy)
+    tracker.ts             String matching, smoothing, hold, in-tune hysteresis
+    types.ts               Tuning table and the TunerApi contract
+  test/                    Signal synthesis, fixture specs, pipeline runner (for tests)
+  styles/                  Fonts and global styles
+scripts/gen-fixtures.ts    Renders the e2e WAV fixtures
+tests/e2e/                 Playwright tests
 ```
-
-## How It Works
-
-1. User clicks **Start Tuning** -- microphone permission is requested
-2. Audio streams into an `AudioContext` via `getUserMedia`
-3. An `AnalyserNode` (fftSize 4096) extracts time-domain samples as a `Float32Array`
-4. The **YIN** pitch detection algorithm identifies the fundamental frequency
-5. The closest standard tuning note is found using cents offset: `1200 * log2(detected / reference)`
-6. The UI displays the note, frequency, cents deviation, and whether the string is flat, sharp, or in tune
-
-### Tuning Thresholds
-
-- **In tune**: within +/- 5 cents
-- **Close**: within +/- 15 cents (yellow)
-- **Off**: beyond +/- 15 cents (red)
 
 ## Contributing
 
-Contributions are welcome. Here's how to get started:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feat/your-feature`
-3. Make your changes
-4. Run lint and build checks: `npm run lint && npm run build`
-5. Push to your fork and open a pull request
-
-### Guidelines
-
-- Keep PRs focused on a single change
-- Ensure `npm run build` passes before submitting
-- Follow the existing code style (ESLint config is included)
-- No unused imports, variables, or dead code
+1. Fork the repository and create a branch: `git checkout -b feat/your-feature`
+2. Make your change, keeping it focused on one thing
+3. Run `npm run lint && npm run build && npm test && npm run test:e2e`
+4. Open a pull request
 
 ## License
 
