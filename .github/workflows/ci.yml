@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+# Node comes from .nvmrc (22). check-latest makes setup-node fetch the newest
+# 22.x instead of whatever the runner image cached: Vitest needs >= 22.12.
+
 jobs:
   lint:
     name: Lint
@@ -15,7 +18,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
+          check-latest: true
           cache: npm
 
       - run: npm ci
@@ -29,11 +33,27 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
+          check-latest: true
           cache: npm
 
       - run: npm ci
       - run: npx tsc -b
+
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
 
   build:
     name: Build
@@ -44,8 +64,53 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
+          check-latest: true
           cache: npm
 
       - run: npm ci
       - run: npm run build
+
+  e2e:
+    name: E2E (Playwright, Chromium)
+    needs: [lint, typecheck]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+
+      - run: npm ci
+
+      - name: Get Playwright version
+        id: playwright
+        run: echo "version=$(npx playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      # Downloads Chromium on a cache miss; always installs its system libraries.
+      - run: npx playwright install --with-deps chromium
+
+      - name: Render audio fixtures
+        run: npm run fixtures
+
+      # Builds the app and serves it with `vite preview` (see playwright.config.ts).
+      - run: npm run test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
