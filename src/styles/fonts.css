@@ -1,7 +1,7 @@
 /* Self-hosted fonts: latin subset, woff2 only, bundled from @fontsource, so the static
    build makes no third-party requests. The same three faces as yung-bepis:
      VT323        terminal face: the note name, panel titles
-     Martian Mono interface chrome: readouts, tabs, prompt, status bar
+     Martian Mono interface chrome: readouts, tabs, buttons
      Vollkorn     the odd line of prose: instructions and error tips */
 
 @font-face {

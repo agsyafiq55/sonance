@@ -1,7 +1,7 @@
 /* ==========================================================================
    Global styles: the yung-bepis ASCII / TUI design system, for a tuner.
      --font-terminal VT323     the note name and panel titles
-     --font-mono     Martian   interface chrome, readouts, tabs, status bar
+     --font-mono     Martian   interface chrome, readouts, tabs, buttons
      --font-serif    Vollkorn  instructions and tips
    Component sheets sit next to their components (src/components/*.css).
    ========================================================================== */
@@ -139,8 +139,8 @@ ul {
   min-height: 100svh;
 }
 
-/* The app is one terminal window. On phones it fills the screen edge to edge; on wider
-   screens it floats on the paper as a framed window. */
+/* On phones the app fills the screen edge to edge; on wider screens it sits on the paper
+   as one framed column. */
 .app {
   flex: 1;
   display: flex;
@@ -160,7 +160,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding-top: calc(var(--space-4) + 0.25rem); /* room for the panel title on the border */
+  padding-top: var(--space-4); /* room for a panel title on the border (error panel) */
   padding-bottom: var(--space-3);
 }
 
@@ -232,7 +232,7 @@ a:hover {
   line-height: 1;
 }
 
-/* Inverted surface: the selection language of yung-bepis (current tab, status bar). The
+/* Inverted surface: the selection language of yung-bepis (current tab, in-tune panel). The
    token set flips, so everything inside, the panel title included, follows. */
 .inverted {
   --bg: var(--inv-bg);
@@ -242,40 +242,9 @@ a:hover {
   --line: var(--inv-line);
 }
 
-/* ---- Brackets: [label] via generated content screen readers skip -------- */
-.bracketed::before {
-  content: "[";
-  content: "[" / "";
-  color: var(--muted);
-}
-
-.bracketed::after {
-  content: "]";
-  content: "]" / "";
-  color: var(--muted);
-}
-
 /* ---- Dither: a 1px checkerboard, the ░ of the system (cf. the dithered images) ---- */
 .dither {
   background: repeating-conic-gradient(var(--muted) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
-}
-
-/* ---- Cursor: a block that blinks like a terminal's ---------------------- */
-.cursor {
-  display: inline-block;
-  flex: none;
-  width: 1ch;
-  height: 1.15em;
-  margin-left: 0.5ch;
-  vertical-align: text-bottom;
-  background: var(--fg);
-  animation: blink 1.06s steps(1, end) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
 }
 
 /* ---- Accessibility ----------------------------------------------------- */

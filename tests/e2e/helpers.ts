@@ -42,7 +42,7 @@ export function parseCents(text: string): number | null {
 
 // Runs in the page. Plain DOM; the region/test id match the locators above.
 function readDom(): { state: string | null; text: string; cents: string } {
-  const panel = document.querySelector<HTMLElement>('section[aria-labelledby="tuner-title"]');
+  const panel = document.querySelector<HTMLElement>('section.tuner');
   return {
     state: panel?.dataset.state ?? null,
     text: panel?.textContent ?? "",
@@ -79,7 +79,7 @@ export async function sampleReadings(
       const out: Array<{ state: string | null; text: string; cents: string }> = [];
       const end = performance.now() + durationMs;
       while (performance.now() < end) {
-        const panel = document.querySelector<HTMLElement>('section[aria-labelledby="tuner-title"]');
+        const panel = document.querySelector<HTMLElement>('section.tuner');
         out.push({
           state: panel?.dataset.state ?? null,
           text: panel?.textContent ?? "",

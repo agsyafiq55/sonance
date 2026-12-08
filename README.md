@@ -13,7 +13,7 @@ many cents off it is and which way to turn the peg. Standard tuning, A4 = 440 Hz
 
 <table>
   <tr>
-    <td><img src="./assets/screenshots/idle-light.png" alt="Sonance at rest: waiting for you to press start" width="180"></td>
+    <td><img src="./assets/screenshots/idle-light.png" alt="Sonance at rest: waiting for you to press start tuning" width="180"></td>
     <td><img src="./assets/screenshots/flat-light.png" alt="Low E 20 cents flat: needle left of centre, hint says flat, tune up" width="180"></td>
     <td><img src="./assets/screenshots/in-tune-light.png" alt="A string in tune: the panel inverts, ±0.0 cents, 110.00 → 110.00 hz" width="180"></td>
     <td><img src="./assets/screenshots/sharp-dark.png" alt="Dark mode, A string 20 cents sharp: needle right of centre, hint says tune down" width="180"></td>
@@ -33,7 +33,7 @@ many cents off it is and which way to turn the peg. Standard tuning, A4 = 440 Hz
 
 - **Auto string detection** across the six strings, with octave-error handling for phone mics
   that barely hear the low E fundamental.
-- **Manual string lock**: tap `[e2]` … `[e4]` to tune toward one string only.
+- **Manual string lock**: tap `e2` … `e4` to tune toward one string only.
 - **In tune at a glance**: within ±5 cents the whole panel inverts and says "in tune".
 - **Cents readout and gauge** (±50¢) with flat/sharp hints: `« ♭ flat · tune up`,
   `tune down · sharp ♯ »`.
@@ -57,7 +57,7 @@ many cents off it is and which way to turn the peg. Standard tuning, A4 = 440 Hz
 - Hold the phone close to the guitar, near the sound hole or the 12th fret, mic towards the
   strings.
 - Tune in a quiet room, and pluck one string at a time, then let it ring.
-- If the low E jumps around or reads as another string, lock it with `[e2]`.
+- If the low E jumps around or reads as another string, lock it by tapping `e2`.
 - iPhone: if nothing happens after allowing the microphone, tap the screen once.
 
 How the detection works, with all the numbers: [HOW_IT_WORKS.md](./HOW_IT_WORKS.md).
@@ -128,7 +128,7 @@ src/
   main.tsx                 Entry point
   App.tsx                  Layout, ?demo switch, screen-reader announcements
   components/              Header, tuner panel, cents gauge, string tabs, mic meter,
-                           start button, error panel, status bar, debug overlay
+                           start button, error panel, debug overlay
   hooks/
     use-tuner.ts           Microphone, AudioContext, filters, analysis loop, errors
     use-demo-tuner.ts      Fake tuner for ?demo

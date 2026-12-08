@@ -15,7 +15,7 @@ const LABELS: Record<TunerStatus, string> = {
   error: "try again",
 };
 
-/** `[ start tuning ]`: full width, at the bottom, in thumb reach. */
+/** Start / stop: full width, at the bottom, in thumb reach. */
 export const StartButton = memo(function StartButton({ status, start, stop }: StartButtonProps) {
   const listening = status === "listening";
   return (
@@ -25,9 +25,7 @@ export const StartButton = memo(function StartButton({ status, start, stop }: St
       disabled={status === "starting"}
       onClick={listening ? stop : start}
     >
-      <span className="bracketed">
-        <span className="start__label">{LABELS[status]}</span>
-      </span>
+      {LABELS[status]}
     </button>
   );
 });

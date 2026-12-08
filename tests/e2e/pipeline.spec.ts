@@ -90,8 +90,8 @@ test.describe("manual lock", () => {
     await expect(e2).toHaveAttribute("aria-checked", "true");
     await startButton(page).click();
     await expect(stopButton(page)).toBeVisible();
-    // The prompt shows the locked command.
-    await expect(page.getByRole("banner")).toContainText("tune --string e2");
+    // Locked before any note: the panel already names the string.
+    await expect(tunerPanel(page)).toContainText("string 6 · low e");
 
     await expectInTune(page, "E2");
     expectSteady(await sampleReadings(page, 3_000), "E2", 0, WEAK_FUNDAMENTAL);
@@ -122,7 +122,6 @@ test.describe("session", () => {
 
     await startListening(page);
     await expectInTune(page, "E2");
-    await expect(page.getByRole("contentinfo")).toContainText("mic on");
 
     await stopButton(page).click();
     await expect(startButton(page)).toBeVisible();
@@ -130,7 +129,6 @@ test.describe("session", () => {
     await expect(panel).toHaveAttribute("data-state", "idle");
     await expect(panel.getByTestId("cents")).toHaveText("--.-¢");
     await expect(panel.getByText("any string")).toBeVisible();
-    await expect(page.getByRole("contentinfo")).toContainText("mic off");
 
     const released = await page.evaluate(() => {
       const w = window as unknown as { __streams: MediaStream[]; __contexts: AudioContext[] };

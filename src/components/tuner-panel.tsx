@@ -23,20 +23,12 @@ export function TunerPanel({ status, reading, mode }: TunerPanelProps) {
     <section
       className={inTune ? "panel tuner inverted" : "panel tuner"}
       data-state={reading ? (inTune ? "in-tune" : "reading") : status}
-      aria-labelledby="tuner-title"
+      aria-label={inTune ? "in tune" : "tuner"}
     >
-      <h2 className="panel-title" id="tuner-title">
-        {inTune ? "in tune" : "tuner"}
-      </h2>
 
       <div className="tuner__main">
         {/* Top right, in the room the note keeps for the ascenders of d and b. */}
-        <p className="tuner__meta mono">
-          <span>{info ? `string ${info.number} · ${info.name}` : "any string"}</span>
-          <span className="muted">
-            {reading ? `clarity ${Math.round(reading.clarity * 100)}%` : " "}
-          </span>
-        </p>
+        <p className="tuner__meta mono">{info ? `string ${info.number} · ${info.name}` : "any string"}</p>
         <p className={reading ? "tuner__note" : "tuner__note muted"} aria-hidden="true">
           <span className="tuner__letter">{info ? info.letter : "?"}</span>
           {info && <span className="tuner__octave">{info.octave}</span>}
@@ -78,7 +70,6 @@ function Hint({ status, reading }: { status: TunerStatus; reading: TunerReading 
     return (
       <p className="hint hint--start mono">
         play a string…
-        <span className="cursor" aria-hidden="true" />
       </p>
     );
   }
@@ -86,7 +77,6 @@ function Hint({ status, reading }: { status: TunerStatus; reading: TunerReading 
     return (
       <p className="hint hint--start mono">
         asking for the microphone…
-        <span className="cursor" aria-hidden="true" />
       </p>
     );
   }

@@ -14,7 +14,7 @@ test.describe("idle", () => {
   test("shows the tuner at rest", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/sonance/i);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/sonance, a guitar tuner/i);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/sonance\s+guitar tuner/i);
     const panel = tunerPanel(page);
     await expect(panel).toHaveAttribute("data-state", "idle");
     await expect(panel.getByTestId("cents")).toHaveText("--.-¢");

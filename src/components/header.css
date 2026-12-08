@@ -1,104 +1,23 @@
 .topbar {
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  line-height: 1.4;
-  background: var(--bg);
-}
-
-/* ---- Window chrome: inverted title bar ---- */
-.titlebar {
-  padding-top: var(--safe-top);
-  background: var(--fg);
-  color: var(--bg);
-  font-size: var(--step--2);
-  line-height: 1;
-}
-
-.titlebar__bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 2ch;
-  min-height: 1.375rem;
+  padding-top: calc(var(--space-3) + var(--safe-top));
+  padding-bottom: var(--space-1);
 }
 
-.titlebar__lights {
-  display: flex;
-  gap: 0.4rem;
+.topbar__name {
+  font-size: 1.75rem;
 }
 
-/* The one place a radius is allowed. */
-.titlebar__lights i {
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--bg) 55%, var(--fg));
-}
-
-/* close: the accent, filled */
-.titlebar__lights i:first-child {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.titlebar__title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: color-mix(in srgb, var(--bg) 80%, var(--fg));
-}
-
-.titlebar__size {
-  justify-self: end;
-  color: color-mix(in srgb, var(--bg) 55%, var(--fg));
-}
-
-@media (max-width: 39.99rem) {
-  .titlebar__size {
-    visibility: hidden; /* keeps the title centred */
-  }
-}
-
-/* ---- The prompt: sonance:~/tune % <command> ▌ ---- */
-.prompt {
-  padding-block: var(--space-2);
-}
-
-.prompt__line {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  min-height: 1.5rem;
+.topbar__tag {
+  margin-left: 0.5ch;
   font-family: var(--font-mono);
   font-size: var(--step--1);
-  line-height: 1.4;
-  white-space: pre;
-}
-
-.prompt__user,
-.prompt__home {
-  flex: none;
-  color: var(--accent-text);
-}
-
-.prompt__user {
-  font-weight: 700;
-}
-
-.prompt__path,
-.prompt__sign {
-  flex: none;
   color: var(--muted);
 }
 
-.prompt__cmd {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--fg);
-}
-
-.prompt__line .cursor {
-  align-self: center;
+.topbar__src {
+  color: var(--muted);
 }

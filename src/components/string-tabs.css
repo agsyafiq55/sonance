@@ -3,19 +3,6 @@
   gap: var(--space-1);
 }
 
-/* `string ............ mic [▮▮▮▯▯] on`: the group's label, and the input level beside it. */
-.strings__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3ch;
-}
-
-.strings__head > .meter {
-  flex: 1;
-  max-width: 22ch;
-}
-
 /* One row, edge to edge, labels centred: the yung-bepis phone tab bar. */
 .strings__tabs {
   display: flex;
@@ -38,7 +25,7 @@
 }
 
 .strings__tab:first-child {
-  flex-grow: 1.6; /* "auto" is the longest label */
+  flex-grow: 1.4; /* "auto" is the longest label */
 }
 
 .strings__octave {
@@ -60,8 +47,6 @@
   color: var(--bg);
 }
 
-.strings__tab[aria-checked="true"] .bracketed::before,
-.strings__tab[aria-checked="true"] .bracketed::after,
 .strings__tab[aria-checked="true"] .strings__octave {
   color: var(--bg);
 }

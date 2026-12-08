@@ -5,25 +5,9 @@
   white-space: nowrap;
 }
 
-.meter__label,
-.meter__state {
+.meter__label {
   flex: none;
   color: var(--muted);
-}
-
-.meter__state {
-  min-width: 3ch;
-}
-
-.meter__state.is-on {
-  color: var(--fg);
-}
-
-.meter__box {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  min-width: 0;
 }
 
 /* Cells: a mask of 1ch blocks with 2px gaps over both the track and the fill. */
@@ -31,7 +15,6 @@
   position: relative;
   flex: 1;
   height: 0.75rem;
-  margin-inline: 0.5ch;
   overflow: hidden;
   -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
   mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);

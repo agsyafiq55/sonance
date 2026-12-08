@@ -133,7 +133,7 @@ fundamental, which the next stage handles.
 
 ## 7. Which string?
 
-### Manual mode (`[e2]` … `[e4]`)
+### Manual mode (`e2` … `e4`)
 
 The target is the chosen string. The raw pitch is moved by whole octaves until it is within
 ±600 cents of that string (`foldToString`), so a detector octave error still reads correctly.
